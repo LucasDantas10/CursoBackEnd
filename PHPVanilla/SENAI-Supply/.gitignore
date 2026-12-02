@@ -1,0 +1,15 @@
+# Ignore vendor directory
+vendor/
+
+# Ignore logs
+logs/
+
+# Ignore environment files
+*.env
+
+# Ignore database configuration in repo (sensitive data)
+config/database.ini
+
+# Ignore compiled/temp files
+*.log
+*.tmp

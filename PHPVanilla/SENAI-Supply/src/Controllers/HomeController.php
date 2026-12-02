@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Controllers;
+
+use App\Core\Controller;
+use App\Models\Movimentacao;
+use App\Models\Produto;
+
+final class HomeController extends Controller {
+
+    public function index(): void {
+        AuthGuard::proteger(['admin', 'gestor', 'almoxarife']);
+        $totalInsumos = Produto::totalInsumos();
+        $totalEstoque = Produto::totalEstoque();
+        $ultimasMovimentacoes = Movimentacao::listarHistorico(5);
+
+        $this->renderizar('home/index', [
+            "titulo" => "Painel de Controle SENAI Supply",
+            "totalInsumos" => $totalInsumos,
+            "totalEstoque" => $totalEstoque,
+            "ultimasMovimentacoes" => $ultimasMovimentacoes
+        ]);
+    }
+}
+?>

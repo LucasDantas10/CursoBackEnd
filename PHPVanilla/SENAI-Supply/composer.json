@@ -1,0 +1,13 @@
+{
+    "name": "senai/supply",
+    "description": "Sistema de Gestão de Supply SENAI",
+    "type": "project",
+    "require": {
+        "php": ">=8.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}
