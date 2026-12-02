@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Equipamento extends Model
+{
+    protected $fillable = [
+        'tag',
+        'nome',
+        'setor',
+        'criticidade',
+        'status',
+        'descricao',
+    ];
+
+    public function ordensServico(): HasMany
+    {
+        return $this->hasMany(OrdemServico::class);
+    }
+}
